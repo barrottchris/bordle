@@ -134,6 +134,23 @@ def _write_outline_asset(path, french_guiana):
     return changed
 
 
+def _apply_map_shape_policy(path, name_property):
+    from services.map_exceptions import apply_map_shape_policy
+
+    data = json.loads(path.read_text(encoding="utf-8"))
+    changed = apply_map_shape_policy(data, name_property)
+    if changed:
+        path.write_text(
+            json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n",
+            encoding="utf-8",
+        )
+    print(
+        f"{'Applied mainland shape policy to' if changed else 'Policy already applied to'} "
+        f"{path.relative_to(ROOT)}"
+    )
+    return changed
+
+
 def main():
     from services.map_exceptions import add_french_guiana_borders
 
@@ -144,6 +161,10 @@ def main():
 
     changed = _write_outline_asset(OUTLINE_PATH, french_guiana)
     print(f"{'Updated' if changed else 'Already current'} {OUTLINE_PATH.relative_to(ROOT)}")
+
+    for path, name_property in SHAPE_ASSETS:
+        _apply_map_shape_policy(path, name_property)
+    _apply_map_shape_policy(OUTLINE_PATH, "ADMIN")
 
     border_map = json.loads(BORDER_MAP_PATH.read_text(encoding="utf-8"))
     if add_french_guiana_borders(border_map):

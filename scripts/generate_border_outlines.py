@@ -11,10 +11,11 @@ from pathlib import Path
 import geopandas as gpd
 import pandas as pd
 
+from services.map_exceptions import apply_map_shape_policy, split_french_guiana
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from services.map_exceptions import split_french_guiana
 
 # Load Natural Earth shapefile
 world = gpd.read_file(
@@ -46,6 +47,7 @@ world = world[["ADMIN", "geometry"]].copy()
 
 # Convert to GeoJSON
 geojson_data = json.loads(world.to_json())
+apply_map_shape_policy(geojson_data, "ADMIN")
 
 # Save to static map data directory
 output_path = ROOT / "static/map_data/border_outlines.geojson"

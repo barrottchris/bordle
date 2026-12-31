@@ -70,6 +70,8 @@ Border data is computed from spatial overlaps using GeoPandas.
 
 The playable list starts with sovereign countries and includes selected additional places as separate entries when they have their own map shape and border data: Kosovo, French Guiana, Palestine, and Western Sahara. A playable entry is a game/map label, not a judgment about sovereignty or international recognition. Bordle counts land borders represented in its map data; most overseas territories are not separate entries, with French Guiana as a deliberate exception.
 
+Displayed country shapes retain nearby islands and regions that add land borders, including exclaves. Remote island groups that add no land borders are omitted (for example, Hawaii, the Netherlands’ Caribbean islands, and the Galápagos); Alaska remains part of the United States shape. This shape policy is applied after French Guiana is split into its own playable feature.
+
 ---
 
 📁 Project Structure
